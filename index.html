@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notare · Educação Musical para crianças</title>
+<meta name="description" content="Notare é um sistema completo de educação musical para crianças: aulas prontas para projetar, books de exercícios e provas, notas, diário e acompanhamento dos alunos pelo celular.">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Notare · Educação Musical">
+<meta property="og:description" content="Aulas de música prontas, exercícios, provas e acompanhamento dos alunos em um só lugar.">
+<meta property="og:image" content="https://notaremusic.com.br/img/compartilhar.png">
+<meta property="og:url" content="https://notaremusic.com.br/">
+<link rel="canonical" href="https://notaremusic.com.br/">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" type="image/svg+xml" href="img/icone.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --petroleo:#111111; --petroleo-esc:#000000; --verde:#F2A93B; --verde-esc:#A8680C; --mostarda:#F2A93B; --mostarda-esc:#C97F14;
+  --fundo:#F6F5F2; --texto:#1A1A1A; --suave:#5E5C57; --linha:#E4E2DC; --branco:#fff;
+  --raio:20px; --sombra:0 10px 30px rgba(17,17,17,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--texto);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+[hidden]{display:none!important}
+a{color:inherit}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;line-height:1.15;margin:0;letter-spacing:-.01em}
+.cx{width:min(1180px,100% - 40px);margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:14px 22px;font:700 1rem Inter,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--mostarda);outline-offset:2px}
+.btn-pri{background:var(--mostarda);color:var(--petroleo)}.btn-pri:hover{box-shadow:0 8px 20px rgba(242,169,59,.4)}
+.btn-sec{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.btn-esc{background:var(--petroleo);color:#fff}
+.btn-zap{background:#25D366;color:#0B3B1F}
+.selo{display:inline-block;background:rgba(242,169,59,.16);color:var(--mostarda);font:700 .8rem Inter;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:99px}
+.secao{padding:96px 0}
+.tit{max-width:720px;margin:0 auto 48px;text-align:center}
+.tit h2{font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:900;color:var(--petroleo)}
+.tit p{color:var(--suave);font-size:1.08rem;margin:12px 0 0}
+.tit .selo{background:#FDF1DC;color:var(--verde-esc);margin-bottom:14px}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:rgba(17,17,17,.97);backdrop-filter:blur(8px)}
+.topo .cx{display:flex;align-items:center;gap:24px;height:70px}
+.topo .logo img{height:34px;width:auto}
+.topo nav{display:flex;gap:22px;margin-left:auto}
+.topo nav a{color:#E6E4DF;text-decoration:none;font-weight:600;font-size:.95rem}.topo nav a:hover{color:#fff}
+.topo .acoes{display:flex;gap:10px}
+.topo .btn{padding:10px 16px;font-size:.92rem}
+.menu-cel{display:none;margin-left:auto;background:none;border:0;color:#fff;padding:8px;cursor:pointer}
+
+/* abertura */
+.hero{background:radial-gradient(1200px 500px at 80% -10%,#2A2A2A 0,transparent 60%),linear-gradient(180deg,var(--petroleo),var(--petroleo-esc));color:#fff;overflow:hidden}
+.hero .cx{display:grid;grid-template-columns:1.02fr 1fr;gap:48px;align-items:center;padding:84px 0 96px}
+.hero h1{font-size:clamp(2.3rem,4.6vw,3.6rem);font-weight:900;margin:18px 0 18px}
+.hero h1 em{font-style:normal;color:var(--mostarda)}
+.hero p.lead{font-size:1.15rem;color:#D9D7D2;margin:0 0 30px;max-width:540px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .mini{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;color:#C4C1BA;font-size:.92rem}
+.hero .mini span{display:flex;align-items:center;gap:6px}
+.vitrine{position:relative}
+.note{background:#1C1C1C;border-radius:14px;padding:10px 10px 0;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.note .tela{border-radius:6px 6px 0 0;overflow:hidden;background:#fff}
+.note:after{content:"";display:block;height:16px;margin:0 -28px;background:linear-gradient(#D6D3CC,#A3A09A);border-radius:0 0 18px 18px}
+.cel{position:absolute;right:-14px;bottom:-40px;width:31%;background:#111;border-radius:28px;padding:8px;box-shadow:0 30px 50px rgba(0,0,0,.45)}
+.cel img{border-radius:21px}
+
+/* números */
+.numeros{background:#fff;border-bottom:1px solid var(--linha)}
+.numeros .cx{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:34px 0}
+.numeros div{text-align:center}.numeros b{display:block;font:700 2.1rem 'Space Grotesk';color:var(--petroleo)}.numeros span{color:var(--suave);font-size:.95rem}
+
+/* recursos */
+.recursos{background:var(--fundo)}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.rec{background:#fff;border-radius:var(--raio);padding:24px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.rec .ic{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;color:#fff}
+.rec h3{font-size:1.15rem;font-weight:800;margin-bottom:6px}.rec p{margin:0;color:var(--suave);font-size:.95rem}
+
+/* demonstração */
+.demo .linha{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center;margin-bottom:84px}
+.demo .linha:last-child{margin-bottom:0}
+.demo .linha.inv .txt{order:2}
+.demo h3{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:900;color:var(--petroleo);margin:12px 0 12px}
+.demo p{color:var(--suave);font-size:1.05rem;margin:0 0 14px}
+.demo ul{list-style:none;padding:0;margin:0}.demo li{padding:6px 0 6px 30px;position:relative}
+.demo li:before{content:"";position:absolute;left:0;top:11px;width:18px;height:18px;border-radius:50%;background:#FDF1DC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E8C84' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/11px no-repeat}
+.quadro-img{border-radius:16px;overflow:hidden;box-shadow:var(--sombra);border:1px solid var(--linha)}
+.cel-demo{width:min(300px,70%);margin:0 auto;background:#111;border-radius:34px;padding:10px;box-shadow:var(--sombra)}.cel-demo img{border-radius:25px}
+
+/* passos */
+.passos{background:var(--petroleo);color:#fff}
+.passos .tit h2{color:#fff}.passos .tit p{color:#C4C1BA}.passos .tit .selo{background:rgba(255,255,255,.12);color:var(--mostarda)}
+.etapas{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:p}
+.etapa{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--raio);padding:24px}
+.etapa:before{counter-increment:p;content:counter(p);display:flex;width:40px;height:40px;border-radius:12px;background:var(--mostarda);color:var(--petroleo);font:700 1.2rem 'Space Grotesk';align-items:center;justify-content:center;margin-bottom:14px}
+.etapa h3{font-size:1.15rem;font-weight:800;margin-bottom:6px}.etapa p{margin:0;color:#D9D7D2;font-size:.95rem}
+
+/* para quem */
+.publico{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pub{border:1.5px solid var(--linha);border-radius:var(--raio);padding:24px}
+.pub .em{width:52px;height:52px;border-radius:12px;background:#F6F5F2;display:grid;place-items:center;color:#111111;margin-bottom:12px}.pub h3{font-size:1.15rem;font-weight:800;margin:10px 0 6px;color:var(--petroleo)}.pub p{margin:0;color:var(--suave);font-size:.95rem}
+
+/* planos */
+.planos{background:var(--fundo)}
+.cards-planos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plano{background:#fff;border-radius:24px;padding:30px;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,0,0,.05);border:2px solid transparent}
+.plano.dest{border-color:var(--mostarda);box-shadow:var(--sombra);position:relative}
+.plano.dest:before{content:"Mais procurado";position:absolute;top:-13px;left:30px;background:var(--mostarda);color:var(--petroleo);font:700 .78rem Inter;padding:4px 12px;border-radius:99px}
+.plano h3{font-size:1.4rem;font-weight:900;color:var(--petroleo)}.plano .pra{color:var(--suave);margin:4px 0 18px}
+.plano .preco{font:700 1.15rem 'Space Grotesk';color:var(--texto);margin-bottom:18px}
+.plano ul{list-style:none;padding:0;margin:0 0 24px;flex:1}.plano li{padding:6px 0 6px 28px;position:relative;font-size:.96rem}
+.plano li:before{content:"✓";position:absolute;left:0;color:var(--verde-esc);font-weight:800}
+.obs-planos{text-align:center;color:var(--suave);margin:26px 0 0;font-size:.95rem}
+
+/* dúvidas */
+.faq{max-width:820px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--linha);padding:4px 0}
+.faq summary{list-style:none;cursor:pointer;padding:18px 40px 18px 0;font:700 1.12rem 'Space Grotesk';color:var(--petroleo);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:6px;top:12px;font:700 1.6rem Inter;color:var(--verde-esc);transition:transform .2s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{margin:0 0 18px;color:var(--suave)}
+
+/* contato */
+.contato{background:linear-gradient(180deg,var(--petroleo),var(--petroleo-esc));color:#fff}
+.contato .cx{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.contato h2{font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:900;margin:14px 0 14px}
+.contato p{color:#D9D7D2;font-size:1.08rem}
+.form{background:#fff;color:var(--texto);border-radius:24px;padding:30px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.form h3{font-size:1.35rem;font-weight:900;color:var(--petroleo);margin-bottom:4px}.form .sub{color:var(--suave);margin:0 0 18px;font-size:.95rem}
+.campo{display:block;margin-bottom:14px}.campo span{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px}
+.campo input,.campo select{width:100%;font:500 1rem Inter;padding:13px 14px;border:1.5px solid var(--linha);border-radius:12px;background:#fff;color:var(--texto)}
+.campo input:focus,.campo select:focus{border-color:var(--verde-esc);outline:none;box-shadow:0 0 0 3px rgba(242,169,59,.18)}
+.erro{color:#B3261E;font-size:.88rem;min-height:1.2em;margin:-4px 0 8px}
+.form .btn{width:100%;font-size:1.05rem;padding:15px}
+.form .priv{font-size:.8rem;color:var(--suave);margin:12px 0 0;text-align:center}
+
+/* rodapé */
+footer{background:#0A0A0A;color:#A8A59E;padding:56px 0 28px;font-size:.93rem}
+footer .cx.cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer img{height:32px;width:auto;margin-bottom:14px}
+footer h4{color:#fff;font:700 1rem 'Space Grotesk';margin:0 0 12px}
+footer a{color:#A8A59E;text-decoration:none}footer a:hover{color:#fff}
+footer ul{list-style:none;padding:0;margin:0}footer li{margin:6px 0}
+footer .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.86rem}
+
+/* botão flutuante */
+.zap-flut{position:fixed;right:20px;bottom:20px;z-index:30;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.25);transition:transform .15s}
+.zap-flut:hover{transform:scale(1.06)}
+
+/* aparecer ao rolar */
+.surge{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.surge.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.surge{opacity:1;transform:none;transition:none}.btn,.zap-flut{transition:none}}
+
+/* celular e tablet */
+@media (max-width:1000px){
+  .topo nav{display:none}.topo .acoes{display:none}.menu-cel{display:block}
+  .topo.aberto nav{display:flex;position:absolute;top:70px;left:0;right:0;flex-direction:column;background:var(--petroleo);padding:10px 20px 20px;gap:4px}
+  .topo.aberto nav a{padding:10px 0;font-size:1.05rem}
+  .hero .cx,.demo .linha,.contato .cx{grid-template-columns:1fr}
+  .demo .linha.inv .txt{order:0}
+  .grade,.publico,.etapas{grid-template-columns:1fr 1fr}
+  .cards-planos{grid-template-columns:1fr;max-width:480px;margin:0 auto}
+  .numeros .cx{grid-template-columns:1fr 1fr}
+  footer .cx.cols{grid-template-columns:1fr 1fr}
+  .vitrine{margin:0 14px 40px}
+}
+@media (max-width:600px){
+  .secao{padding:68px 0}.hero .cx{padding:52px 0 72px}
+  .grade,.publico,.etapas{grid-template-columns:1fr}
+  footer .cx.cols{grid-template-columns:1fr}
+  .cel{width:36%;right:-8px}
+}
+</style>
+</head>
+<body>
+
+<header class="topo" id="topo">
+  <div class="cx">
+    <a class="logo" href="#inicio" aria-label="Notare, início"><img src="img/logo-negativo.svg" alt="Notare" width="160" height="34"></a>
+    <nav aria-label="Seções do site">
+      <a href="#recursos">Recursos</a><a href="#demonstracao">Demonstração</a><a href="#como-funciona">Como funciona</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a>
+    </nav>
+    <div class="acoes">
+      <a class="btn btn-sec" id="link-entrar" href="#" hidden>Entrar</a>
+      <a class="btn btn-pri" href="/entrar/?cadastro=1">Teste grátis</a>
+    </div>
+    <button class="menu-cel" id="menu-cel" aria-label="Abrir menu" aria-expanded="false"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <div class="cx">
+    <div>
+      <span class="selo">Educação musical para crianças</span>
+      <h1>Aulas de música <em>prontas</em> para a sua turma. Do primeiro som à partitura.</h1>
+      <p class="lead">A Notare reúne em um só lugar as aulas para projetar, os books de exercícios e provas, as notas e o acompanhamento de cada aluno, no computador e no celular.</p>
+      <div class="ctas">
+        <a class="btn btn-pri" href="/entrar/?cadastro=1">Começar teste grátis de 7 dias</a>
+        <a class="btn btn-sec" href="#contato">Falar com a equipe</a>
+      </div>
+      <div class="mini"><span>✓ Sem cartão de crédito no teste</span><span>✓ Funciona no navegador</span><span>✓ Português, inglês e espanhol</span></div>
+    </div>
+    <div class="vitrine" aria-hidden="true">
+      <div class="note"><div class="tela"><img src="img/professor-inicio.webp" alt="" width="1400" height="587"></div></div>
+      <div class="cel"><img src="img/aluno-celular.webp" alt="" width="720" height="1558"></div>
+    </div>
+  </div>
+</section>
+
+<section class="numeros" aria-label="A Notare em números">
+  <div class="cx">
+    <div><b>13</b><span>módulos de teoria musical</span></div>
+    <div><b>40</b><span>aulas planejadas por ano</span></div>
+    <div><b>28</b><span>exercícios e provas prontos</span></div>
+    <div><b>3</b><span>idiomas no mesmo sistema</span></div>
+  </div>
+</section>
+
+<section class="secao recursos" id="recursos">
+  <div class="cx">
+    <div class="tit surge"><span class="selo">Recursos</span><h2>Tudo o que a aula de música precisa</h2><p>O professor ganha tempo para ensinar. O aluno aprende brincando, com som, desenho e desafio.</p></div>
+    <div class="grade">
+      <div class="rec surge"><div class="ic" style="background:#111111"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h3>Aulas prontas</h3><p>Trilha com 13 módulos, do mundo dos sons à leitura de partitura, com sons para ouvir e desafios.</p></div>
+      <div class="rec surge"><div class="ic" style="background:#A8680C"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/></svg></div><h3>Book de Exercícios</h3><p>Um exercício por módulo. O professor libera para a turma e acompanha quem já fez.</p></div>
+      <div class="rec surge"><div class="ic" style="background:#C97F14"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div><h3>Book de Provas</h3><p>Avaliações de cada módulo e provões com questões fáceis, médias e difíceis.</p></div>
+      <div class="rec surge"><div class="ic" style="background:#111111"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Plano de curso</h3><p>Cursos de 1, 2 ou 3 anos, com 40 aulas por ano já organizadas, semana a semana.</p></div>
+      <div class="rec surge"><div class="ic" style="background:#A8680C"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></div><h3>Flauta e ritmo</h3><p>Níveis de flauta doce e séries de leitura rítmica para praticar com a turma.</p></div>
+      <div class="rec surge"><div class="ic" style="background:#C97F14"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><h3>Notas e desempenho</h3><p>Correção, boletim, ranking e a evolução de cada aluno, sem planilha paralela.</p></div>
+      <div class="rec surge"><div class="ic" style="background:#111111"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></div><h3>Diário de aula</h3><p>Presença e conteúdo de cada encontro. A lição de casa é gerada a partir da aula dada.</p></div>
+      <div class="rec surge"><div class="ic" style="background:#A8680C"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div><h3>Aluno no celular</h3><p>Cada aluno tem o seu acesso para estudar, fazer as lições e ver as próprias notas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao demo" id="demonstracao">
+  <div class="cx">
+    <div class="tit surge"><span class="selo">Demonstração</span><h2>Veja a Notare por dentro</h2><p>Telas reais do sistema, com dados de exemplo.</p></div>
+
+    <div class="linha surge">
+      <div class="txt"><span class="selo" style="background:#FDF1DC;color:#A8680C">Para o professor</span><h3>Tudo da turma em uma tela</h3>
+        <p>Ao entrar, o professor vê três caminhos: as aulas, os exercícios e as provas, com o resumo do que está pendente.</p>
+        <ul><li>Troca de turma com um clique</li><li>Quantos exercícios foram liberados e quantos faltam corrigir</li><li>Diário, notas e desempenho sempre à mão</li></ul></div>
+      <div class="quadro-img"><img src="img/professor-inicio.webp" alt="Tela inicial do professor na Notare, com os botões Aulas, Book de Exercícios e Book de Provas" width="1400" height="587" loading="lazy"></div>
+    </div>
+
+    <div class="linha inv surge">
+      <div class="txt"><span class="selo" style="background:#FDF1DC;color:#C97F14">Em sala</span><h3>Aulas para projetar, cheias de cor e som</h3>
+        <p>Cada módulo vem em passos curtos, com desenhos, partituras que tocam e perguntas para a turma responder junto.</p>
+        <ul><li>Modo tela cheia para o projetor ou a TV</li><li>Notas que tocam ao toque</li><li>Revisão da aula anterior no começo de cada módulo</li></ul></div>
+      <div class="quadro-img"><img src="img/aula-modulo.webp" alt="Passo de uma aula da Notare mostrando as sete notas musicais na pauta" width="1400" height="690" loading="lazy"></div>
+    </div>
+
+    <div class="linha surge">
+      <div class="txt"><span class="selo" style="background:#FDF1DC;color:#A8680C">Books</span><h3>Exercícios e provas prontos, com correção</h3>
+        <p>O professor libera quando a turma estiver pronta. O aluno responde pelo celular e o professor corrige, dá a nota e publica.</p>
+        <ul><li>13 exercícios e 15 provas no total</li><li>Gabarito para o professor</li><li>Nota e comentário enviados ao responsável por e-mail</li></ul></div>
+      <div class="quadro-img"><img src="img/professor-exercicios.webp" alt="Tela do Book de Exercícios com os exercícios de cada módulo" width="1400" height="840" loading="lazy"></div>
+    </div>
+
+    <div class="linha inv surge">
+      <div class="txt"><span class="selo" style="background:#FDF1DC;color:#C97F14">Para o aluno</span><h3>O aluno estuda pelo celular</h3>
+        <p>A criança entra com o próprio acesso e encontra as aulas, os exercícios do dia e as notas. Antes da próxima aula, ela já pode dar uma olhada no conteúdo.</p>
+        <ul><li>Aviso do que está pendente</li><li>Barra de desempenho para motivar</li><li>Mensagem de parabéns no aniversário</li></ul></div>
+      <div class="cel-demo"><img src="img/aluno-celular.webp" alt="Tela inicial do aluno no celular, com Minhas aulas, Exercícios, Provas e Meu desempenho" width="720" height="1558" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao passos" id="como-funciona">
+  <div class="cx">
+    <div class="tit surge"><span class="selo">Como funciona</span><h2>Em poucos dias a sua turma já está estudando</h2><p>Sem instalação e sem servidor: a Notare funciona direto no navegador.</p></div>
+    <div class="etapas">
+      <div class="etapa surge"><h3>Converse com a gente</h3><p>Entendemos a sua realidade e mostramos o sistema funcionando.</p></div>
+      <div class="etapa surge"><h3>Receba o seu acesso</h3><p>Você recebe o login de professor, com verificação em duas etapas para mais segurança.</p></div>
+      <div class="etapa surge"><h3>Monte as turmas</h3><p>Crie as turmas, escolha a duração do curso e cadastre os alunos.</p></div>
+      <div class="etapa surge"><h3>Dê a primeira aula</h3><p>Projete a aula, libere os exercícios e acompanhe a evolução da turma.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="para-quem">
+  <div class="cx">
+    <div class="tit surge"><span class="selo">Para quem é</span><h2>Feita para quem ensina música para crianças</h2></div>
+    <div class="publico">
+      <div class="pub surge"><div class="em"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div><h3>Professores de música</h3><p>Aulas particulares ou em grupo, com material pronto e organizado.</p></div>
+      <div class="pub surge"><div class="em"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M10 21v-5h4v5"/></svg></div><h3>Escolas</h3><p>Aula de música no currículo, com acompanhamento de várias turmas.</p></div>
+      <div class="pub surge"><div class="em"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h3>Escolas de música</h3><p>Teoria musical padronizada para todos os professores da casa.</p></div>
+      <div class="pub surge"><div class="em"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85"/></svg></div><h3>Projetos sociais</h3><p>Programas de música com crianças, com controle de presença e evolução.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao planos" id="planos">
+  <div class="cx">
+    <div class="tit surge"><span class="selo">Planos</span><h2>Um plano para cada tamanho de turma</h2><p>Todos os planos incluem o sistema completo. O que muda é a quantidade de alunos.</p></div>
+    <div class="cards-planos">
+      <div class="plano surge"><h3>Professor</h3><p class="pra">Para quem dá aula sozinho</p><p class="preco">Valores sob consulta</p>
+        <ul><li>Aulas, books e provas completos</li><li>Turmas e alunos no limite do plano</li><li>Acesso do aluno pelo celular</li><li>Suporte pelo WhatsApp</li></ul>
+        <a class="btn btn-esc" href="/entrar/?cadastro=1">Começar teste grátis</a></div>
+      <div class="plano dest surge"><h3>Escola</h3><p class="pra">Para escolas e escolas de música</p><p class="preco">Valores sob consulta</p>
+        <ul><li>Tudo do plano Professor</li><li>Mais alunos e várias turmas</li><li>Vários professores</li><li>Ajuda na implantação</li></ul>
+        <a class="btn btn-pri" href="#contato" data-plano="Escola">Quero este plano</a></div>
+      <div class="plano surge"><h3>Instituição</h3><p class="pra">Para redes e projetos maiores</p><p class="preco">Sob medida</p>
+        <ul><li>Tudo do plano Escola</li><li>Quantidade de alunos combinada</li><li>Condições especiais para projetos sociais</li><li>Atendimento dedicado</li></ul>
+        <a class="btn btn-esc" href="#contato" data-plano="Instituição">Falar com vendas</a></div>
+    </div>
+    <p class="obs-planos surge"><b>Duas formas de pagar:</b> mensal no cartão de crédito, com cobrança automática, ou anual à vista com desconto, por Pix, boleto ou cartão.</p>
+  </div>
+</section>
+
+<section class="secao" id="duvidas">
+  <div class="cx">
+    <div class="tit surge"><span class="selo">Dúvidas</span><h2>Perguntas frequentes</h2></div>
+    <div class="faq surge">
+      <details><summary>Como funciona o teste grátis?</summary><p>São 7 dias com o sistema aberto para até 3 alunos e parte do conteúdo, sem cartão de crédito. Você se cadastra, recebe o acesso por e-mail e já pode montar a sua primeira turma. No fim do teste, é só escolher um plano para continuar com tudo o que já cadastrou.</p></details>
+      <details><summary>Preciso instalar alguma coisa?</summary><p>Não. A Notare funciona no navegador do computador, do tablet e do celular. Para a sala de aula, basta um computador ligado a um projetor ou TV.</p></details>
+      <details><summary>Para qual idade a Notare foi feita?</summary><p>Para crianças a partir da alfabetização. A linguagem, os desenhos e os desafios foram pensados para elas, e o conteúdo vai do básico até a leitura de partitura.</p></details>
+      <details><summary>O professor precisa preparar as aulas?</summary><p>As aulas, os exercícios, as provas e o plano de curso já vêm prontos. O professor escolhe o ritmo da turma, libera as atividades e acompanha as notas.</p></details>
+      <details><summary>Os alunos precisam ter celular?</summary><p>Não é obrigatório. As aulas podem ser dadas só pelo projetor. Com o acesso do aluno, a criança também estuda em casa, faz os exercícios e vê as próprias notas.</p></details>
+      <details><summary>Os dados dos alunos ficam seguros?</summary><p>Sim. O acesso é feito com senha pessoal e verificação em duas etapas para professores, cada pessoa só vê o que lhe cabe e os dados são tratados de acordo com a LGPD.</p></details>
+      <details><summary>Dá para usar em outro idioma?</summary><p>Sim. O conteúdo está em português, inglês e espanhol, e o idioma pode ser trocado a qualquer momento.</p></details>
+      <details><summary>Como é feito o pagamento?</summary><p>De dois jeitos: <b>mensal no cartão de crédito</b>, com cobrança automática todo mês e cancelamento quando quiser, ou <b>anual à vista</b>, com desconto, por Pix, boleto ou cartão. O pagamento é feito no ambiente seguro do Mercado Pago, e o acesso é liberado assim que ele é aprovado.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="secao contato" id="contato">
+  <div class="cx">
+    <div class="surge">
+      <span class="selo">Fale com a gente</span>
+      <h2>Vamos levar a Notare para a sua turma?</h2>
+      <p>Deixe o seu nome e o seu WhatsApp. Ao clicar no botão, a conversa com a nossa equipe abre já com uma mensagem pronta. É só enviar que um especialista continua o atendimento com você.</p>
+      <p style="margin-top:22px;font-weight:600;color:#fff">WhatsApp de vendas: <a href="#" class="zap-num" style="color:var(--mostarda)">(11) 92586-9702</a></p>
+    </div>
+    <form class="form surge" id="form-contato" novalidate>
+      <h3>Quero conhecer a Notare</h3><p class="sub">Leva menos de um minuto.</p>
+      <label class="campo"><span>Seu nome</span><input id="f-nome" name="nome" autocomplete="name" required placeholder="Como podemos te chamar?"></label>
+      <label class="campo"><span>Seu WhatsApp</span><input id="f-zap" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" required placeholder="(11) 90000-0000"></label>
+      <label class="campo"><span>Você é</span><select id="f-perfil" name="perfil">
+        <option value="">Prefiro não dizer</option><option>Professor(a) de música</option><option>Escola</option><option>Escola de música</option><option>Projeto social</option><option>Outro</option></select></label>
+      <p class="erro" id="f-erro" role="alert"></p>
+      <button class="btn btn-zap" type="submit"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.2-3.58.94.96-3.49-.23-.36a9.42 9.42 0 0 1-1.45-5.03c0-5.2 4.24-9.44 9.46-9.44 2.52 0 4.9.99 6.68 2.77a9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.45-9.42 9.45zm8.04-17.49A11.3 11.3 0 0 0 12.04.67C5.77.67.67 5.77.67 12.03c0 2 .52 3.96 1.52 5.68L.57 23.33l5.75-1.51a11.35 11.35 0 0 0 5.72 1.46h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.89-3.33-8.03z"/></svg>Conversar no WhatsApp</button>
+      <p class="priv">Seus dados são usados só para este atendimento. Veja a <a href="politica-de-privacidade.html">Política de privacidade</a>.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="cx cols">
+    <div><img src="img/logo-negativo.svg" alt="Notare" width="150" height="32"><p style="margin:0;max-width:320px">Educação musical para crianças: aulas prontas, exercícios, provas e acompanhamento em um só lugar.</p></div>
+    <div><h4>Navegue</h4><ul><li><a href="/entrar/">Entrar</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#demonstracao">Demonstração</a></li><li><a href="#planos">Planos</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></div>
+    <div><h4>Contato</h4><ul><li><a href="#" class="zap-num">WhatsApp (11) 92586-9702</a></li><li id="rod-email" hidden><a href="#"></a></li><li><a href="politica-de-privacidade.html">Política de privacidade</a></li><li><a href="termos-de-uso.html">Termos de uso</a></li></ul></div>
+  </div>
+  <div class="cx copy"><span>© <span id="ano">2026</span> Notare Educação Musical. Todos os direitos reservados.</span><span id="rod-cnpj"></span></div>
+</footer>
+
+<a class="zap-flut" href="#" id="zap-flut" aria-label="Conversar no WhatsApp"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.2-3.58.94.96-3.49-.23-.36a9.42 9.42 0 0 1-1.45-5.03c0-5.2 4.24-9.44 9.46-9.44 2.52 0 4.9.99 6.68 2.77a9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.45-9.42 9.45zm8.04-17.49A11.3 11.3 0 0 0 12.04.67C5.77.67.67 5.77.67 12.03c0 2 .52 3.96 1.52 5.68L.57 23.33l5.75-1.51a11.35 11.35 0 0 0 5.72 1.46h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.89-3.33-8.03z"/></svg></a>
+
+<script>
+/* ======== CONFIGURAÇÃO: altere só aqui ======== */
+var CONFIG = {
+  whatsapp: '5511925869702',          // DDI 55 + DDD + número, só dígitos
+  email: 'contato@notaremusic.com.br', // aparece no rodapé
+  cnpj: '70.722.173/0001-07',          // aparece no rodapé
+  linkSistema: '/entrar/'              // endereço do sistema para o botão "Entrar" (fica escondido enquanto estiver vazio)
+};
+/* ============================================== */
+
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var planoEscolhido = '';
+  function linkZap(texto) { return 'https://wa.me/' + CONFIG.whatsapp + (texto ? '?text=' + encodeURIComponent(texto) : ''); }
+  var msgPadrao = 'Olá! Vim pelo site e gostaria de conhecer a Notare Educação Musical.';
+
+  // links diretos (sem formulário)
+  document.querySelectorAll('.zap-num').forEach(function (a) { a.href = linkZap(msgPadrao); a.target = '_blank'; a.rel = 'noopener'; });
+  var flut = $('#zap-flut'); flut.href = linkZap(msgPadrao); flut.target = '_blank'; flut.rel = 'noopener';
+  if (CONFIG.linkSistema) { var e = $('#link-entrar'); e.href = CONFIG.linkSistema; e.hidden = false; }
+  if (CONFIG.email) { var li = $('#rod-email'); li.hidden = false; li.firstChild.href = 'mailto:' + CONFIG.email; li.firstChild.textContent = CONFIG.email; }
+  if (CONFIG.cnpj) $('#rod-cnpj').textContent = 'Notare Tecnologia Educacional Ltda. · CNPJ ' + CONFIG.cnpj;
+  $('#ano').textContent = new Date().getFullYear();
+
+  // botões dos planos guardam o plano escolhido para a mensagem
+  document.querySelectorAll('[data-plano]').forEach(function (a) { a.addEventListener('click', function () { planoEscolhido = a.dataset.plano; }); });
+
+  // máscara do telefone: (11) 90000-0000
+  var zap = $('#f-zap');
+  zap.addEventListener('input', function () {
+    var d = zap.value.replace(/\D/g, '').slice(0, 11), f = d;
+    if (d.length > 2) f = '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    if (d.length > 7) f = '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4);
+    zap.value = f;
+  });
+
+  // formulário: monta a mensagem e abre o WhatsApp da Notare
+  $('#form-contato').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var nome = $('#f-nome').value.trim().replace(/\s+/g, ' '), tel = zap.value.replace(/\D/g, ''), perfil = $('#f-perfil').value, erro = $('#f-erro');
+    if (nome.length < 2) { erro.textContent = 'Escreva o seu nome.'; $('#f-nome').focus(); return; }
+    if (tel.length < 10) { erro.textContent = 'Confira o WhatsApp: DDD e número.'; zap.focus(); return; }
+    erro.textContent = '';
+    var msg = 'Olá! Meu nome é ' + nome + (perfil ? ' (' + perfil.toLowerCase() + ')' : '') + '. ' +
+      'Vim pelo site e tenho interesse na Notare Educação Musical' + (planoEscolhido ? ', plano ' + planoEscolhido : '') + '. ' +
+      'Meu WhatsApp é ' + zap.value + '. Podem me ajudar?';
+    window.open(linkZap(msg), '_blank', 'noopener');
+  });
+
+  // menu do celular
+  var topo = $('#topo'), bm = $('#menu-cel');
+  bm.addEventListener('click', function () { var ab = topo.classList.toggle('aberto'); bm.setAttribute('aria-expanded', String(ab)); });
+  document.querySelectorAll('.topo nav a').forEach(function (a) { a.addEventListener('click', function () { topo.classList.remove('aberto'); bm.setAttribute('aria-expanded', 'false'); }); });
+
+  // aparecer ao rolar a página
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); } }); }, { threshold: .12 });
+    document.querySelectorAll('.surge').forEach(function (el) { obs.observe(el); });
+  } else document.querySelectorAll('.surge').forEach(function (el) { el.classList.add('vis'); });
+})();
+</script>
+</body>
+</html>
