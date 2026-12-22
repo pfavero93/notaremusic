@@ -120,6 +120,8 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;line-height:1.15;margin:0;
 .plano .preco{font:700 1.15rem 'Space Grotesk';color:var(--texto);margin-bottom:18px}
 .plano ul{list-style:none;padding:0;margin:0 0 24px;flex:1}.plano li{padding:6px 0 6px 28px;position:relative;font-size:.96rem}
 .plano li:before{content:"✓";position:absolute;left:0;color:var(--verde-esc);font-weight:800}
+.plano .preco small{display:block;font:500 .85rem Inter;color:var(--suave);margin-top:2px}
+.plano ul.faixas{flex:0;margin:0 0 14px;border:1px solid var(--linha);border-radius:12px;padding:4px 14px}.plano ul.faixas li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--linha)}.plano ul.faixas li:last-child{border:0}.plano ul.faixas li:before{content:none}.plano ul.faixas b{font-family:'Space Grotesk'}
 .obs-planos{text-align:center;color:var(--suave);margin:26px 0 0;font-size:.95rem}
 
 /* dúvidas */
@@ -266,7 +268,7 @@ footer .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-t
       <div class="txt"><span class="selo" style="background:#FDF1DC;color:#C97F14">Em sala</span><h3>Uma aula inteira, em sequência</h3>
         <p>A aula avança tela a tela, sem ir e voltar: abertura, conteúdo com imagem e som, atividade, fixação e resumo. O roteiro do professor aparece embaixo, e pode ser escondido no projetor.</p>
         <ul><li>Modo tela cheia para o projetor ou a TV</li><li>Notas, ritmos e acordes que tocam ao toque</li><li>Plano da aula com o tempo de cada parte</li></ul></div>
-      <div class="quadro-img"><img src="img/aula-modulo.webp" alt="Tela de uma aula da Notare sobre as figuras de duração, com o roteiro do professor embaixo" width="1400" height="788" loading="lazy"></div>
+      <div class="quadro-img"><img src="img/aula-modulo.webp" alt="Tela de uma aula da Notare sobre o Dó central, com o teclado e o roteiro do professor embaixo" width="1400" height="788" loading="lazy"></div>
     </div>
 
     <div class="linha surge">
@@ -311,19 +313,20 @@ footer .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-t
 
 <section class="secao planos" id="planos">
   <div class="cx">
-    <div class="tit surge"><span class="selo">Planos</span><h2>Um plano para cada tamanho de turma</h2><p>Todos os planos incluem o sistema completo. O que muda é a quantidade de alunos.</p></div>
+    <div class="tit surge"><span class="selo">Planos</span><h2>Um plano para cada tamanho de turma</h2><p>Todos os planos incluem o programa completo. O que muda é a quantidade de alunos.</p></div>
     <div class="cards-planos">
-      <div class="plano surge"><h3>Professor</h3><p class="pra">Para quem dá aula sozinho</p><p class="preco">Valores sob consulta</p>
-        <ul><li>As 72 aulas, exercícios e provas</li><li>Turmas e alunos no limite do plano</li><li>Acesso do aluno pelo celular</li><li>Suporte pelo WhatsApp</li></ul>
+      <div class="plano surge"><h3>Individual</h3><p class="pra">Para o professor usar como guia ou para quem estuda sozinho</p><p class="preco">R$ 39,90/mês <small>ou R$ 399 por ano</small></p>
+        <ul><li>As 72 aulas, com roteiro do professor</li><li>Leitura rítmica e flauta doce</li><li>Exercícios e provas para praticar</li><li>1 acesso, sem cadastro de alunos</li></ul>
         <a class="btn btn-esc" href="/entrar/?cadastro=1">Começar teste grátis</a></div>
-      <div class="plano dest surge"><h3>Escola</h3><p class="pra">Para escolas e escolas de música</p><p class="preco">Valores sob consulta</p>
-        <ul><li>Tudo do plano Professor</li><li>Mais alunos e várias turmas</li><li>Vários professores</li><li>Ajuda na implantação</li></ul>
-        <a class="btn btn-pri" href="#contato" data-plano="Escola">Quero este plano</a></div>
-      <div class="plano surge"><h3>Instituição</h3><p class="pra">Para redes e projetos maiores</p><p class="preco">Sob medida</p>
-        <ul><li>Tudo do plano Escola</li><li>Quantidade de alunos combinada</li><li>Condições especiais para projetos sociais</li><li>Atendimento dedicado</li></ul>
-        <a class="btn btn-esc" href="#contato" data-plano="Instituição">Falar com vendas</a></div>
+      <div class="plano dest surge"><h3>Escola</h3><p class="pra">Para escolas, escolas de música e professores com turmas</p><p class="preco">a partir de R$ 69,90/mês</p>
+        <ul class="faixas"><li><span>Até 25 alunos</span><b>R$ 69,90</b></li><li><span>Até 50 alunos</span><b>R$ 99,90</b></li><li><span>Até 100 alunos</span><b>R$ 119,90</b></li><li><span>Até 200 alunos</span><b>R$ 179,90</b></li></ul>
+        <ul><li>Professores ilimitados</li><li>Acesso do aluno pelo celular</li><li>Notas, diário e desempenho</li></ul>
+        <a class="btn btn-pri" href="/entrar/?cadastro=1">Começar teste grátis</a></div>
+      <div class="plano surge"><h3>Instituição</h3><p class="pra">Para redes, prefeituras e projetos com mais de 200 alunos</p><p class="preco">Sob consulta</p>
+        <ul><li>Tudo do plano Escola</li><li>Quantidade de alunos combinada</li><li>Implantação e treinamento dos professores</li><li>Condições especiais para projetos sociais</li></ul>
+        <a class="btn btn-esc" href="#contato" data-plano="Instituição">Falar com a equipe</a></div>
     </div>
-    <p class="obs-planos surge"><b>Duas formas de pagar:</b> mensal no cartão de crédito, com cobrança automática, ou anual à vista com desconto, por Pix, boleto ou cartão.</p>
+    <p class="obs-planos surge"><b>Preço de lançamento.</b> Pague por mês no cartão, com cobrança automática, ou por ano à vista e ganhe 2 meses: o anual sai pelo valor de 10 mensalidades, por Pix, boleto ou cartão.</p>
   </div>
 </section>
 
