@@ -30,6 +30,10 @@
     var params = new URLSearchParams(location.search);
     var ap = params.get('ap') || ler();
     if (VALIDO.test(ap)) { gravar(ap); params.set('ap', ap); } else params.delete('ap');
+    // Link de parceiro (vendedor): guarda o código por 60 dias e repassa ao sistema no cadastro.
+    var PK = 'notare_parceiro', COD = /^[a-z0-9-]{2,30}$/, par = String(params.get('parceiro') || '').toLowerCase();
+    if (COD.test(par)) { try { localStorage.setItem(PK, JSON.stringify({ c: par, t: Date.now() })); } catch (e) { /* sem armazenamento */ } params.set('parceiro', par); }
+    else { params.delete('parceiro'); try { var gp = JSON.parse(localStorage.getItem(PK) || 'null'); if (gp && COD.test(gp.c) && Date.now() - gp.t < 60 * 864e5) params.set('parceiro', gp.c); } catch (e) { /* segue */ } }
     var qs = params.toString();
     document.getElementById('notare').src = SISTEMA + (qs ? (SISTEMA.indexOf('?') < 0 ? '?' : '&') + qs : '');
 
@@ -117,6 +121,7 @@
         return 'erro';
       }
       window.addEventListener('message', function (ev) {
+        if (window.top !== window) return;   // embutida em outro site: não usa a biometria
         if (!ORIGEM.test(ev.origin)) return;
         var d = ev.data && ev.data[MSG];
         if (!d || typeof d !== 'object' || !ev.source) return;
