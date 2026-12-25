@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Portal do parceiro · Notare</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Notare Parceiros">
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; background: #F6F5F2; }
+    iframe { display: block; border: 0; width: 100%; height: 100vh; height: 100dvh; }
+  </style>
+</head>
+<body>
+  <iframe id="notare" title="Portal do parceiro Notare" allow="fullscreen; autoplay; clipboard-write" allowfullscreen></iframe>
+  <script>
+    // Endereço do sistema no Apps Script (o que termina em /exec). Troque só esta linha.
+    var SISTEMA = 'https://script.google.com/macros/s/AKfycbxcP1xZ3QTgW2HTuppK8c_ccgvvfl3p4zDjJUhXLmU7uL6fzQvBy9X3tn0PnxUzxbz3RQ/exec';
+
+    // Portal do parceiro: ambiente separado do sistema da Notare (abre só a área dos parceiros).
+    document.getElementById('notare').src = SISTEMA + (SISTEMA.indexOf('?') < 0 ? '?' : '&') + 'area=parceiros';
+
+    // Entrada com digital ou rosto. O sistema pede, e esta página (que é do nosso domínio) conversa
+    // com o leitor do aparelho. A digital ou o rosto nunca saem do aparelho: o que volta ao sistema é
+    // só uma assinatura, conferida no servidor.
+    (function () {
+      var MSG = 'notare_bio', MARCA = 'notare_parceiro_bio_aqui', NAO = 'notare_parceiro_bio_nao';   // marcas próprias do portal (separadas das do sistema)
+      var ORIGEM = /\.googleusercontent\.com$|^https:\/\/script\.google\.com$/;
+      var de64 = function (s) { s = String(s).replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+      var para64 = function (buf) { var u = new Uint8Array(buf), s = ''; for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+      var guarda = { ler: function (k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, gravar: function (k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) { /* segue */ } } };
+      function nomeAparelho() {
+        var ua = navigator.userAgent;
+        var so = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'iPad' : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows' : /Macintosh/.test(ua) ? 'Mac' : /CrOS/.test(ua) ? 'Chromebook' : /Linux/.test(ua) ? 'Linux' : 'Computador';
+        var nav = /Edg\//.test(ua) ? 'Edge' : /SamsungBrowser/.test(ua) ? 'Samsung Internet' : /Firefox|FxiOS/.test(ua) ? 'Firefox' : /Chrome|CriOS/.test(ua) ? 'Chrome' : /Safari/.test(ua) ? 'Safari' : '';
+        return so + (nav ? ' · ' + nav : '');
+      }
+      function disponivel() {
+        if (!window.PublicKeyCredential || !PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable) return Promise.resolve(false);
+        return PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(function () { return false; });
+      }
+      // Alguns navegadores (Safari, principalmente) só abrem o leitor depois de um toque nesta página.
+      // Se o pedido for recusado na hora, mostramos um botão nosso e tentamos de novo com o toque.
+      function comToque(fazer) {
+        var inicio = Date.now();
+        return fazer().catch(function (e) {
+          if (!e || e.name !== 'NotAllowedError' || Date.now() - inicio > 1500) throw e;
+          return new Promise(function (ok, falha) {
+            var fundo = document.createElement('div');
+            fundo.setAttribute('style', 'position:fixed;inset:0;background:rgba(17,17,17,.45);display:flex;align-items:center;justify-content:center;z-index:9;font-family:system-ui,-apple-system,sans-serif');
+            fundo.innerHTML = '<div style="background:#fff;border-radius:14px;padding:24px 22px;max-width:320px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.2)"><p style="margin:0 0 16px;font-size:16px;color:#111;line-height:1.4">Toque abaixo para confirmar com a digital ou o rosto.</p><button type="button" style="width:100%;padding:13px;border:0;border-radius:10px;background:#111;color:#fff;font-size:16px;font-weight:600">Confirmar</button><button type="button" style="margin-top:8px;width:100%;padding:10px;border:0;background:none;color:#555;font-size:15px">Cancelar</button></div>';
+            var bt = fundo.querySelectorAll('button');
+            bt[0].onclick = function () { fundo.remove(); fazer().then(ok, falha); };
+            bt[1].onclick = function () { fundo.remove(); var x = new Error('cancelado'); x.name = 'NotAllowedError'; falha(x); };
+            document.body.appendChild(fundo); bt[0].focus();
+          });
+        });
+      }
+      function criar(op) {
+        return comToque(function () {
+          return navigator.credentials.create({ publicKey: {
+            rp: { id: op.rp.id, name: op.rp.name },
+            user: { id: de64(op.user.id), name: op.user.name, displayName: op.user.displayName },
+            challenge: de64(op.challenge),
+            pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+            authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred', requireResidentKey: false },
+            excludeCredentials: (op.excluir || []).map(function (id) { return { type: 'public-key', id: de64(id) }; }),
+            attestation: 'none', timeout: 120000
+          } });
+        }).then(function (c) {
+          guarda.gravar(MARCA, '1'); guarda.gravar(NAO, '');
+          return { id: c.id, clientDataJSON: para64(c.response.clientDataJSON), attestationObject: para64(c.response.attestationObject), aparelho: nomeAparelho() };
+        });
+      }
+      function entrar(op) {
+        return comToque(function () {
+          return navigator.credentials.get({ publicKey: {
+            rpId: op.rpId, challenge: de64(op.challenge), userVerification: 'required', timeout: 120000,
+            allowCredentials: (op.permitir || []).map(function (id) { return { type: 'public-key', id: de64(id) }; })
+          } });
+        }).then(function (c) {
+          guarda.gravar(MARCA, '1');
+          return { id: c.id, clientDataJSON: para64(c.response.clientDataJSON), authenticatorData: para64(c.response.authenticatorData), signature: para64(c.response.signature) };
+        });
+      }
+      function motivo(e) {
+        var n = e && e.name;
+        if (n === 'NotAllowedError') return 'cancelado';
+        if (n === 'InvalidStateError') return 'ja_cadastrado';
+        if (n === 'SecurityError') return 'dominio';
+        return 'erro';
+      }
+      window.addEventListener('message', function (ev) {
+        if (window.top !== window) return;   // embutida em outro site: não usa a biometria
+        if (!ORIGEM.test(ev.origin)) return;
+        var d = ev.data && ev.data[MSG];
+        if (!d || typeof d !== 'object' || !ev.source) return;
+        var responder = function (r) { r.n = d.n; var m = {}; m[MSG] = r; try { ev.source.postMessage(m, ev.origin); } catch (e) { /* segue */ } };
+        if (d.acao === 'ola') disponivel().then(function (sim) { responder({ acao: 'ola', disponivel: sim, aqui: guarda.ler(MARCA) === '1', recusou: guarda.ler(NAO) === '1' }); });
+        else if (d.acao === 'nao') { guarda.gravar(NAO, '1'); responder({ ok: true }); }
+        else if (d.acao === 'esquecer') { guarda.gravar(MARCA, ''); responder({ ok: true }); }
+        else if (d.acao === 'criar' || d.acao === 'entrar') {
+          (d.acao === 'criar' ? criar(d.op) : entrar(d.op)).then(function (r) { responder({ ok: true, resp: r }); }, function (e) { responder({ ok: false, motivo: motivo(e) }); });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
