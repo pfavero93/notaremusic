@@ -186,7 +186,7 @@ footer .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-t
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"https://notaremusic.com.br/#org","name":"Notare Music","alternateName":["Notare","Notare Educação Musical","Notare Tecnologia Educacional"],"legalName":"Notare Tecnologia Educacional Ltda.","url":"https://notaremusic.com.br/","logo":"https://notaremusic.com.br/img/apple-touch-icon.png","email":"contato@notaremusic.com.br","telephone":"+55-11-92586-9702","taxID":"70.722.173/0001-07","address":{"@type":"PostalAddress","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"}},
+{"@type":"Organization","@id":"https://notaremusic.com.br/#org","name":"Notare Music","alternateName":["Notare","Notare Educação Musical","Notare Tecnologia Educacional"],"legalName":"Notare Tecnologia Educacional Ltda.","url":"https://notaremusic.com.br/","logo":"https://notaremusic.com.br/img/apple-touch-icon.png","email":"contato@notaremusic.com.br","telephone":"+55-11-97964-9551","taxID":"70.722.173/0001-07","address":{"@type":"PostalAddress","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"}},
 {"@type":"WebSite","@id":"https://notaremusic.com.br/#site","name":"Notare Music","alternateName":["Notare","Notare Educação Musical"],"url":"https://notaremusic.com.br/","inLanguage":"pt-BR","publisher":{"@id":"https://notaremusic.com.br/#org"}},
 {"@type":"SoftwareApplication","name":"Notare Music","applicationCategory":"EducationalApplication","operatingSystem":"Navegador (computador, tablet e celular)","url":"https://notaremusic.com.br/","description":"Programa de educação musical com 72 aulas prontas em 18 meses, roteiro do professor, exercícios, provas e acompanhamento dos alunos.","publisher":{"@id":"https://notaremusic.com.br/#org"}}
 ]}
@@ -352,7 +352,7 @@ footer .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-t
       <span class="selo">Fale com a gente</span>
       <h2>Vamos levar a Notare para a sua turma?</h2>
       <p>Deixe o seu nome e o seu WhatsApp. Ao clicar no botão, a conversa com a nossa equipe abre já com uma mensagem pronta. É só enviar que um especialista continua o atendimento com você.</p>
-      <p style="margin-top:22px;font-weight:600;color:#fff">WhatsApp de vendas: <a href="#" class="zap-num" style="color:var(--mostarda)">(11) 92586-9702</a></p>
+      <p style="margin-top:22px;font-weight:600;color:#fff">WhatsApp de vendas: <a href="#" class="zap-num" style="color:var(--mostarda)">(11) 97964-9551</a></p>
     </div>
     <form class="form surge" id="form-contato" novalidate>
       <h3>Quero conhecer a Notare</h3><p class="sub">Leva menos de um minuto.</p>
@@ -372,7 +372,7 @@ footer .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-t
   <div class="cx cols">
     <div><img src="img/logo-negativo.svg" alt="Notare" width="150" height="32"><p style="margin:0;max-width:320px">Educação musical para crianças, jovens e adultos: aulas prontas, exercícios, provas e acompanhamento em um só lugar.</p></div>
     <div><h4>Navegue</h4><ul><li><a href="/entrar/">Entrar</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#demonstracao">Demonstração</a></li><li><a href="#planos">Planos</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></div>
-    <div><h4>Contato</h4><ul><li><a href="#" class="zap-num">WhatsApp (11) 92586-9702</a></li><li id="rod-email" hidden><a href="#"></a></li><li><a href="politica-de-privacidade.html">Política de privacidade</a></li><li><a href="termos-de-uso.html">Termos de uso</a></li></ul></div>
+    <div><h4>Contato</h4><ul><li><a href="#" class="zap-num">WhatsApp (11) 97964-9551</a></li><li id="rod-email" hidden><a href="#"></a></li><li><a href="politica-de-privacidade.html">Política de privacidade</a></li><li><a href="termos-de-uso.html">Termos de uso</a></li></ul></div>
   </div>
   <div class="cx copy"><span>© <span id="ano">2026</span> Notare Educação Musical. Todos os direitos reservados.</span><span id="rod-cnpj"></span></div>
 </footer>
@@ -382,7 +382,7 @@ footer .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-t
 <script>
 /* ======== CONFIGURAÇÃO: altere só aqui ======== */
 var CONFIG = {
-  whatsapp: '5511925869702',          // DDI 55 + DDD + número, só dígitos
+  whatsapp: '5511979649551',          // DDI 55 + DDD + número, só dígitos
   email: 'contato@notaremusic.com.br', // aparece no rodapé
   cnpj: '70.722.173/0001-07',          // aparece no rodapé
   linkSistema: '/entrar/'              // endereço do sistema para o botão "Entrar" (fica escondido enquanto estiver vazio)
@@ -399,6 +399,14 @@ var CONFIG = {
   document.querySelectorAll('.zap-num').forEach(function (a) { a.href = linkZap(msgPadrao); a.target = '_blank'; a.rel = 'noopener'; });
   var flut = $('#zap-flut'); flut.href = linkZap(msgPadrao); flut.target = '_blank'; flut.rel = 'noopener';
   if (CONFIG.linkSistema) { var e = $('#link-entrar'); e.href = CONFIG.linkSistema; e.hidden = false; }
+  // Link de parceiro (vendedor): notaremusic.com.br/?parceiro=codigo — guarda por 60 dias e leva ao cadastro.
+  (function () {
+    var COD = /^[a-z0-9-]{2,30}$/, par = String(new URLSearchParams(location.search).get('parceiro') || '').toLowerCase(), g = null;
+    if (COD.test(par)) { try { localStorage.setItem('notare_parceiro', JSON.stringify({ c: par, t: Date.now() })); } catch (e) { /* segue */ } }
+    else { try { g = JSON.parse(localStorage.getItem('notare_parceiro') || 'null'); if (g && COD.test(g.c) && Date.now() - g.t < 60 * 864e5) par = g.c; else par = ''; } catch (e) { par = ''; } }
+    if (!par) return;
+    document.querySelectorAll('a[href^="/entrar"]').forEach(function (a) { var u = new URL(a.getAttribute('href'), location.origin); u.searchParams.set('parceiro', par); a.setAttribute('href', u.pathname + u.search); });
+  })();
   if (CONFIG.email) { var li = $('#rod-email'); li.hidden = false; li.firstChild.href = 'mailto:' + CONFIG.email; li.firstChild.textContent = CONFIG.email; }
   if (CONFIG.cnpj) $('#rod-cnpj').textContent = 'Notare Tecnologia Educacional Ltda. · CNPJ ' + CONFIG.cnpj;
   $('#ano').textContent = new Date().getFullYear();
